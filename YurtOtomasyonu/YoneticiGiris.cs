@@ -17,6 +17,13 @@ namespace YurtOtomasyonu
             InitializeComponent();
         }
 
+        // Pencere X ile kapatıldığında gizli formlar açık kalmasın, program tamamen kapansın.
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            base.OnFormClosed(e);
+            Application.Exit();
+        }
+
         // YoneticiGiris formunda, giriş başarılı olduğunda YoneticiFormu'nu kullanıcı adıyla açıyoruz.
         private void BtnGiris_Click(object sender, EventArgs e)
         {

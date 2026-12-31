@@ -16,6 +16,13 @@ namespace YurtOtomasyonu
             TcKimlikNo = tcKimlikNo; // Gelen kimlik numarasını saklıyoruz
         }
 
+        // Pencere X ile kapatıldığında gizli formlar açık kalmasın, program tamamen kapansın.
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            base.OnFormClosed(e);
+            Application.Exit();
+        }
+
         public static implicit operator FluentDesignForm(OgrenciFormu v)
         {
             throw new NotImplementedException();
