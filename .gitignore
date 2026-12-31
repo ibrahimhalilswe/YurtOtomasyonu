@@ -10,6 +10,5 @@ packages/
 YurtOtomasyonu/Setup1/Setup1/Debug/
 YurtOtomasyonu/Setup1/Setup1/Release/
 
-# İmza anahtarı ve rapor
+# İmza anahtarı
 *.pfx
-NTP_Rapor.docx
