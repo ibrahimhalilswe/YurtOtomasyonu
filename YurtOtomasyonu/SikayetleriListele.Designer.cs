@@ -44,6 +44,8 @@ namespace YurtOtomasyonu
         /// </summary>
         private void InitializeComponent()
         {
+            this.btnAnaliz = new DevExpress.XtraEditors.SimpleButton();
+            this.lblAnaliz = new DevExpress.XtraEditors.LabelControl();
             this.gridControlSikayet = new DevExpress.XtraGrid.GridControl();
             this.gridViewSikayet = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.textEditAra = new DevExpress.XtraEditors.TextEdit();
@@ -208,11 +210,37 @@ namespace YurtOtomasyonu
             this.textEditYoneticiNotu.Size = new System.Drawing.Size(501, 30);
             this.textEditYoneticiNotu.TabIndex = 11;
             // 
+            // btnAnaliz
+            // 
+            this.btnAnaliz.Appearance.Font = new System.Drawing.Font("Bahnschrift", 12F, System.Drawing.FontStyle.Bold);
+            this.btnAnaliz.Appearance.Options.UseFont = true;
+            this.btnAnaliz.Location = new System.Drawing.Point(12, 545);
+            this.btnAnaliz.Name = "btnAnaliz";
+            this.btnAnaliz.Size = new System.Drawing.Size(120, 40);
+            this.btnAnaliz.TabIndex = 20;
+            this.btnAnaliz.Text = "AI Analiz";
+            this.btnAnaliz.Click += new System.EventHandler(this.btnAnaliz_Click);
+            // 
+            // lblAnaliz
+            // 
+            this.lblAnaliz.Appearance.Font = new System.Drawing.Font("Bahnschrift", 10F);
+            this.lblAnaliz.Appearance.Options.UseFont = true;
+            this.lblAnaliz.Appearance.Options.UseTextOptions = true;
+            this.lblAnaliz.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
+            this.lblAnaliz.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.lblAnaliz.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblAnaliz.Location = new System.Drawing.Point(145, 545);
+            this.lblAnaliz.Name = "lblAnaliz";
+            this.lblAnaliz.Size = new System.Drawing.Size(690, 70);
+            this.lblAnaliz.TabIndex = 21;
+            // 
             // SikayetleriListele
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1106, 670);
+            this.Controls.Add(this.lblAnaliz);
+            this.Controls.Add(this.btnAnaliz);
             this.Controls.Add(this.textEditYoneticiNotu);
             this.Controls.Add(this.labelControl1);
             this.Controls.Add(this.labelControlDurum);
@@ -243,5 +271,7 @@ namespace YurtOtomasyonu
         private LabelControl labelControl1;
         private MemoEdit memoEdit1;
         private TextEdit textEditYoneticiNotu;
+        private DevExpress.XtraEditors.SimpleButton btnAnaliz;
+        private DevExpress.XtraEditors.LabelControl lblAnaliz;
     }
 }

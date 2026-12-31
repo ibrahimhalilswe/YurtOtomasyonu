@@ -32,6 +32,8 @@ namespace YurtOtomasyonu
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.btnAnaliz = new DevExpress.XtraEditors.SimpleButton();
+            this.lblAnaliz = new DevExpress.XtraEditors.LabelControl();
             this.gridControlTalep = new DevExpress.XtraGrid.GridControl();
             this.gridViewTalep = new DevExpress.XtraGrid.Views.Grid.GridView();
             this.btnOnayla = new DevExpress.XtraEditors.SimpleButton();
@@ -166,9 +168,35 @@ namespace YurtOtomasyonu
             // 
             this.timerTalepKontrol.Interval = 60000;
             // 
+            // btnAnaliz
+            // 
+            this.btnAnaliz.Appearance.Font = new System.Drawing.Font("Bahnschrift", 12F, System.Drawing.FontStyle.Bold);
+            this.btnAnaliz.Appearance.Options.UseFont = true;
+            this.btnAnaliz.Location = new System.Drawing.Point(30, 80);
+            this.btnAnaliz.Name = "btnAnaliz";
+            this.btnAnaliz.Size = new System.Drawing.Size(120, 35);
+            this.btnAnaliz.TabIndex = 20;
+            this.btnAnaliz.Text = "AI Analiz";
+            this.btnAnaliz.Click += new System.EventHandler(this.btnAnaliz_Click);
+            // 
+            // lblAnaliz
+            // 
+            this.lblAnaliz.Appearance.Font = new System.Drawing.Font("Bahnschrift", 10F);
+            this.lblAnaliz.Appearance.Options.UseFont = true;
+            this.lblAnaliz.Appearance.Options.UseTextOptions = true;
+            this.lblAnaliz.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
+            this.lblAnaliz.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            this.lblAnaliz.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            this.lblAnaliz.Location = new System.Drawing.Point(165, 74);
+            this.lblAnaliz.Name = "lblAnaliz";
+            this.lblAnaliz.Size = new System.Drawing.Size(375, 70);
+            this.lblAnaliz.TabIndex = 21;
+            // 
             // TalepListele
             // 
             this.ClientSize = new System.Drawing.Size(1100, 500);
+            this.Controls.Add(this.lblAnaliz);
+            this.Controls.Add(this.btnAnaliz);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.textEditYoneticiNotu);
             this.Controls.Add(this.label2);
@@ -205,5 +233,7 @@ namespace YurtOtomasyonu
         private DevExpress.XtraEditors.TextEdit textEditYoneticiNotu;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Timer timerTalepKontrol;
+        private DevExpress.XtraEditors.SimpleButton btnAnaliz;
+        private DevExpress.XtraEditors.LabelControl lblAnaliz;
     }
 }

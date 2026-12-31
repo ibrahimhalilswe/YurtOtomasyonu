@@ -194,6 +194,7 @@ namespace YurtOtomasyonu
         /// </summary>
         private void gridViewTalep_FocusedRowChanged(object sender, DevExpress.XtraGrid.Views.Base.FocusedRowChangedEventArgs e)
         {
+            lblAnaliz.Text = ""; // Önceki satırın analizini temizle
             try
             {
                 if (gridViewTalep.GetFocusedRowCellValue("YoneticiNotu") != null)
@@ -208,6 +209,46 @@ namespace YurtOtomasyonu
             catch (Exception ex)
             {
                 MessageBox.Show($"Yönetici notu okunurken bir hata oluştu:\n\n{ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Seçili talebi yapay zekaya değerlendirtir, cevap taslağını yönetici notuna yazar.
+        /// Taslak, yönetici kaydedene kadar veritabanına işlenmez.
+        /// </summary>
+        private async void btnAnaliz_Click(object sender, EventArgs e)
+        {
+            object id = gridViewTalep.GetFocusedRowCellValue("TalepID");
+            if (id == null)
+            {
+                MessageBox.Show("Lütfen bir kayıt seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string baslik = Convert.ToString(gridViewTalep.GetFocusedRowCellValue("TalepTuru"));
+            string detay = Convert.ToString(gridViewTalep.GetFocusedRowCellValue("TalepDetay"));
+
+            btnAnaliz.Enabled = false;
+            lblAnaliz.Text = "Yapay zeka inceliyor...";
+            try
+            {
+                TalepAnalizi analiz = await new YapayZekaServisi().AnalizEtAsync(baslik, detay);
+
+                // Cevap beklenirken form kapandıysa veya başka satıra geçildiyse sonucu yazma
+                if (IsDisposed || !id.Equals(gridViewTalep.GetFocusedRowCellValue("TalepID"))) return;
+
+                lblAnaliz.Text = $"Konu: {analiz.Konu}   Aciliyet: {analiz.Aciliyet}\n{analiz.Gerekce}";
+                textEditYoneticiNotu.Text = analiz.CevapTaslagi;
+            }
+            catch (YapayZekaHatasi hata)
+            {
+                if (IsDisposed) return;
+                lblAnaliz.Text = "";
+                MessageBox.Show(hata.Message, "Yapay Zeka", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                if (!IsDisposed) btnAnaliz.Enabled = true;
             }
         }
     }

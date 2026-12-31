@@ -296,5 +296,12 @@ namespace YurtOtomasyonu
             };
             KullaniciSifre.Show();
         }
+
+        private void btnYapayZeka_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            YapayZekaSohbet sohbet = YapayZekaSohbet.YoneticiIcin();
+            sohbet.MdiParent = this;
+            sohbet.Show();
+        }
     }
 }

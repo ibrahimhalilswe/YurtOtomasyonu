@@ -78,6 +78,8 @@
     <Reference Include="DevExpress.XtraVerticalGrid.v18.1, Version=18.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Core" />
     <Reference Include="System.Management" />
     <Reference Include="System.Xml.Linq" />
@@ -273,6 +275,14 @@
     <Compile Include="TalepSikayetGoster.Designer.cs">
       <DependentUpon>TalepSikayetGoster.cs</DependentUpon>
     </Compile>
+    <Compile Include="YapayZekaServisi.cs" />
+    <Compile Include="YapayZekaSohbet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="YapayZekaSohbet.Designer.cs">
+      <DependentUpon>YapayZekaSohbet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="YurtVeriOzeti.cs" />
     <Compile Include="YoneticiFormu.cs">
       <SubType>Form</SubType>
     </Compile>

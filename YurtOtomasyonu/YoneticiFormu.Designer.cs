@@ -59,6 +59,8 @@
             this.barButtonItem45 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem46 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem47 = new DevExpress.XtraBars.BarButtonItem();
+            this.btnYapayZeka = new DevExpress.XtraBars.BarButtonItem();
+            this.ribbonPageGroupYapayZeka = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.barButtonItem49 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem53 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem54 = new DevExpress.XtraBars.BarButtonItem();
@@ -136,9 +138,10 @@
             this.barButtonItem25,
             this.barButtonItem26,
             this.barButtonItem30,
-            this.barButtonItem31});
+            this.barButtonItem31,
+            this.btnYapayZeka});
             this.ribbon.Location = new System.Drawing.Point(0, 0);
-            this.ribbon.MaxItemId = 77;
+            this.ribbon.MaxItemId = 78;
             this.ribbon.Name = "ribbon";
             this.ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] {
             this.ribbonPage1,
@@ -421,6 +424,21 @@
             this.barButtonItem31.Name = "barButtonItem31";
             this.barButtonItem31.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem31_ItemClick);
             // 
+            // btnYapayZeka
+            // 
+            this.btnYapayZeka.Caption = "Yapay Zeka Asistanı";
+            this.btnYapayZeka.Id = 77;
+            this.btnYapayZeka.ImageOptions.Image = global::YurtOtomasyonu.Properties.Resources.question_16x16;
+            this.btnYapayZeka.ImageOptions.LargeImage = global::YurtOtomasyonu.Properties.Resources.question_32x32;
+            this.btnYapayZeka.Name = "btnYapayZeka";
+            this.btnYapayZeka.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.btnYapayZeka_ItemClick);
+            // 
+            // ribbonPageGroupYapayZeka
+            // 
+            this.ribbonPageGroupYapayZeka.ItemLinks.Add(this.btnYapayZeka);
+            this.ribbonPageGroupYapayZeka.Name = "ribbonPageGroupYapayZeka";
+            this.ribbonPageGroupYapayZeka.Text = "Yapay Zeka";
+            // 
             // ribbonPage1
             // 
             this.ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] {
@@ -428,6 +446,7 @@
             this.ribbonPageGroup1,
             this.ribbonPageGroup2,
             this.ribbonPageGroup7,
+            this.ribbonPageGroupYapayZeka,
             this.ribbonPageGroup3});
             this.ribbonPage1.ImageOptions.Image = ((System.Drawing.Image)(resources.GetObject("ribbonPage1.ImageOptions.Image")));
             this.ribbonPage1.Name = "ribbonPage1";
@@ -641,6 +660,8 @@
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup11;
         private DevExpress.XtraBars.BarButtonItem barButtonItem47;
         private DevExpress.XtraBars.BarButtonItem barButtonItem49;
+        private DevExpress.XtraBars.BarButtonItem btnYapayZeka;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupYapayZeka;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup16;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup13;
         private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage6;
